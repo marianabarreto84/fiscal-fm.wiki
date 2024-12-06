@@ -30,11 +30,11 @@ Cenário Negativo 2
 
 Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa para criar um dataset. Contudo, ao explorar as informações, percebe que o dataset não inclui o gênero das músicas, apenas dados sobre o artista, o álbum e o nome da música. Sem essa funcionalidade, ela não consegue criar as visualizações que imaginava. O programa não a atende completamente, mas Maria espera que futuras versões incluam a opção de capturar informações de gênero.
 
-# Documentação Técnica do Projeto
+## Documentação Técnica do Projeto
 
-## Especificação de Requisitos Funcionais e Não-Funcionais
+### Especificação de Requisitos Funcionais e Não-Funcionais
 
-### Requisitos Funcionais
+#### Requisitos Funcionais
 1. **Coleta de scrobbles do Last FM:**
    - O programa permite a coleta automática de todos os registros de músicas (scrobbles) associados a um username fornecido.
    - Coleta também os scrobbles dos amigos (usuários seguidos pelo username).
@@ -52,7 +52,7 @@ Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa 
    - Visões prontas para consultas frequentes.
    - Possibilidade de criar consultas personalizadas em SQL para explorar os dados.
 
-### Requisitos Não-Funcionais
+#### Requisitos Não-Funcionais
 1. **Desempenho:**
    - Tempo máximo para coleta de scrobbles dentro dos limites de requisições por minuto das APIs.
 
@@ -68,15 +68,15 @@ Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa 
 
 ---
 
-## Descrição da Arquitetura e Dados
+### Descrição da Arquitetura e Dados
 
-### Arquitetura do Software
+#### Arquitetura do Software
 - O programa segue uma estrutura modular:
   - **Módulo de Coleta:** Responsável por se comunicar com a API do Last FM e armazenar os scrobbles no banco de dados.
   - **Módulo de Análise:** Processa os dados coletados para gerar estatísticas e visões.
   - **Módulo de Integração com Spotify:** Cria playlists com base nas estatísticas.
 
-### Estrutura dos Dados
+#### Estrutura dos Dados
 - **Banco de Dados:**
   - Tabelas contendo informações como:
     - Scrobbles (usuário, artista, álbum, música, data e horário do registro).
@@ -88,7 +88,7 @@ Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa 
 
 ---
 
-## Descrição Funcional do Software
+### Descrição Funcional do Software
 
 1. **Inicialização:**
    - O usuário fornece o username do Last FM e suas chaves de API.
@@ -111,7 +111,7 @@ Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa 
 
 ---
 
-## Sobre o Código
+### Sobre o Código
 
 1. **Linguagem de Programação:**
    - O programa foi desenvolvido em Python.
