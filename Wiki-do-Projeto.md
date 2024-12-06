@@ -90,24 +90,38 @@ Maria, interessada em explorar mais sobre gêneros musicais, utiliza o programa 
 
 ### Descrição Funcional do Software
 
-1. **Inicialização:**
-   - O usuário fornece o username do Last FM e suas chaves de API.
+#### Inicialização
+- O usuário fornece o username do Last FM e suas chaves de API.
+- Configure as credenciais no arquivo `constantes.py`. Isso inclui:
+  - `API_KEY` do Last FM.
+  - `SPOTIFY_CLIENT_ID` e `SPOTIFY_CLIENT_SECRET` do Spotify.
 
-2. **Execução:**
-   - **Coleta de dados:**
-     - Realiza chamadas à API do Last FM para obter os scrobbles do usuário e de seus amigos.
-   - **Processamento:**
-     - Identifica inconsistências entre os dados coletados e os totais informados pela aplicação.
-     - Gera visões estatísticas baseadas nos dados coletados.
-   - **Criação de playlists:**
-     - Utiliza a API do Spotify para criar playlists personalizadas a partir dos dados processados.
+#### Execução
+- **Coleta de dados:**
+  - Execute o script `main.py` para coletar os scrobbles dos usuários definidos em `LIST_OF_INITIAL_USERNAMES` no arquivo `constantes.py`. Comando:
+    ```bash
+    python main.py
+    ```
+- **Processamento:**
+  - O script identifica inconsistências entre os dados coletados e os totais informados pela aplicação.
+  - Gera visões estatísticas baseadas nos dados coletados.
+- **Criação de playlists:**
+  - Utilize o script `create_playlist.py` para gerar playlists no Spotify. Comando:
+    ```bash
+    python create_playlist.py "<nome_do_arquivo>" "<nome_da_playlist>" [<tipo>]
+    ```
+    - `tipo` (opcional):
+      - `a`: Arquivos de artistas.
+      - `t`: Arquivos de músicas (padrão).
+      - `ki`: IDs obtidas do kworb.
+      - `tm`: Todas as músicas de um artista.
 
-3. **Saída:**
-   - Um banco de dados atualizado com os scrobbles coletados.
-   - Playlists criadas diretamente no perfil do Spotify do usuário.
+#### Saída
+- Um banco de dados atualizado com os scrobbles coletados.
+- Playlists criadas diretamente no perfil do Spotify do usuário.
 
-4. **Erros e Notificações:**
-   - Erros como falta de argumentos ou limitações de requisições são reportados ao usuário com orientações de como proceder.
+#### Erros e Notificações
+- Erros como falta de argumentos ou limitações de requisições são reportados ao usuário com orientações de como proceder.
 
 ---
 
